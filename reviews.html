@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Killer Reviews / Curtis Jacks</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Curtis Jacks - Dead By Daylight hub</h1>
+        <h2>Home to all things DBD</h2>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="reviews.html">Killer Reviews</a></li>
+            <li><a href="#">Clips</a></li>
+            <li><a href="#">Portfolio Home</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h2>Killer Reviews</h2>
+        <input type="range" min="1" max="5" value="1" id="reviewslider">
+        <h3 id="slidertitle">number</h3>
+        <div id="portrait">
+            <img id="profilepic" src="assets/images/legion.webp">
+        </div>
+    </main>
+    
+    
+    <script>
+        /*
+        //test
+        function updateNum() {
+            let title = document.getElementById("slidertitle");
+            let slider = document.getElementById("reviewslider");
+            title.innerHTML = slider.value;
+        }
+        */
+       //updates title name
+        let title = document.getElementById("slidertitle");
+        let slider = document.getElementById("reviewslider");
+        function reviewTitle(num) {
+            num = num.toString()
+            let link = "";
+            let image = "";
+            switch (num) {
+                case "1":
+                    title.innerHTML = "The Legion";
+                    link = "legion";
+                    break;
+                case "2":
+                    title.innerHTML = "The Executioner";
+                    link = "executioner";
+                    break;
+                case "3":
+                    title.innerHTML = "The Blight";
+                    link = "blight";
+                    break;
+                case "4":
+                    title.innerHTML = "The Dredge";
+                    link = "dredge";
+                    break;
+                case "5":
+                    title.innerHTML = "The Xenomorph"
+                    link = "xeno";
+                    break;
+            }
+            image = "assets/images/" + link + ".webp"
+            let profile = document.getElementById("profilepic");
+            profile.src=image;
+        }
+        //updateNum()
+        slider.addEventListener("mouseup",function() {
+            reviewTitle(slider.value);
+        })
+        reviewTitle(slider.value);
+    </script>
+</body>
+</html>
